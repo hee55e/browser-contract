@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "browser-contract"
+version = "1.0.0"
+description = "Verified contract layer for browser automation: action and snapshot shapes, navigation admission, frame geometry, coordinate resolution and snapshot budgets. No browser driver, no dependencies."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "hee55e" }]
+keywords = ["browser", "automation", "contract", "validation", "snapshot", "coordinates", "ssrf", "frames"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/hee55e/browser-contract"
+
+[tool.setuptools.packages.find]
+include = ["browser_contract*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_default_fixture_loop_scope = "function"

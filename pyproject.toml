@@ -4,23 +4,30 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "browser-contract"
-version = "1.0.0"
+version = "1.0.1"
 description = "Verified contract layer for browser automation: action and snapshot shapes, navigation admission, frame geometry, coordinate resolution and snapshot budgets. No browser driver, no dependencies."
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "hee55e" }]
 keywords = ["browser", "automation", "contract", "validation", "snapshot", "coordinates", "ssrf", "frames"]
 classifiers = [
     "Programming Language :: Python :: 3",
-    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
     "Operating System :: OS Independent",
     "Topic :: Software Development :: Libraries :: Python Modules",
 ]
 dependencies = []
 
 [project.optional-dependencies]
-test = ["pytest>=7"]
+# pytest-asyncio is required, not optional: the navigation-admission tests are
+# async and are decorated with @pytest.mark.asyncio. Without it pytest does not
+# run them as coroutines and 41 tests fail instead of passing, so the declared
+# install path has to carry it. CI installs the same two packages explicitly.
+test = ["pytest>=7", "pytest-asyncio>=0.23"]
 
 [project.urls]
 Homepage = "https://github.com/hee55e/browser-contract"

@@ -17,6 +17,16 @@ third-party dependencies.
 
 from __future__ import annotations
 
-__version__ = "1.0.0"
+#: Single source of truth is ``pyproject.toml``. A hardcoded literal here drifts
+#: from the packaging metadata the moment a release bumps one and not the other,
+#: and then ``browser_contract.__version__`` reports a version that was never
+#: published. Resolve it from the installed distribution and fall back to the
+#: literal only when running from a source tree that was never installed.
+try:  # pragma: no cover - depends on how the package was obtained
+    from importlib.metadata import version as _dist_version
+
+    __version__ = _dist_version("browser-contract")
+except Exception:  # PackageNotFoundError, or a source tree that was never installed
+    __version__ = "1.0.1"
 
 __all__ = ["__version__"]

@@ -4,6 +4,36 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-12-11
+
+### Fixed
+
+- **Three README examples did not run.** The unverified-viewport block called
+  `build_display_snapshot` without importing it (`NameError`), and two
+  navigation-admission blocks used top-level `await` (`SyntaxError` in a plain
+  script); one of those also referenced a `mixed` resolver that was never
+  defined. All five blocks are now self-contained and run as written.
+- **Packaging metadata that would stop building.** `project.license` was a TOML
+  table and the classifiers carried `License :: OSI Approved :: MIT License`.
+  setuptools rejects both from 2027-02-18. Replaced with the SPDX string plus
+  `license-files`, so the wheel emits `License-Expression: MIT`.
+- **`__version__` had a second owner.** It was a hardcoded literal while
+  `pyproject.toml` owned the released version, so an installed package could
+  report a version that was never published. It now resolves from installed
+  distribution metadata with a literal fallback.
+
+### Added
+
+- **`tests/test_readme_examples.py`**: every fenced Python block is compiled and
+  each is executed in a fresh interpreter, so a block cannot pass by borrowing a
+  name from an earlier one. Verified by negative control: restoring the old
+  README fails three tests.
+
+### Tests
+
+265 passed, 16 skipped (the skips need a local Node Playwright install), up from
+259 passed.
+
 ## [1.0.0] - 2026-12-11
 
 First release. Extracted from a working browser automation layer, reduced to the

@@ -18,10 +18,20 @@ This library owns those decisions. It has no browser driver, no transport, and n
 dependencies — standard library only.
 
 ```bash
+pip install git+https://github.com/hee55e/browser-contract
+```
+
+> Not on PyPI yet, so `pip install browser-contract` does not resolve. The git
+> URL above is the install path that works today.
+
+To verify the claims yourself, clone and run the suite:
+
+```bash
 git clone https://github.com/hee55e/browser-contract
 cd browser-contract
+pip install -e ".[test]"
 python -m pytest tests -q
-# 259 passed, 16 skipped
+# 265 passed, 16 skipped
 ```
 
 Requires Python 3.10+. CI runs the suite on Python 3.10, 3.11 and 3.12.
@@ -94,6 +104,8 @@ the press landed on nothing, and the miss was reported as a stale snapshot.
 So an unverified viewport produces **no** ceiling rather than a wrong one:
 
 ```python
+from browser_contract.services.browser.interaction import build_display_snapshot
+
 build_display_snapshot({
     "dom_viewport_verified": False,
     "viewport_width": 827, "viewport_height": 704,
@@ -118,14 +130,18 @@ Name resolution is the only part that needs the outside world, so it is the only
 part that is injected:
 
 ```python
+import asyncio
 from browser_contract.url_safety import validate_public_http_url
 
 async def resolver(hostname: str, port: int):
     return ["93.184.216.34"]
 
-result = await validate_public_http_url("https://example.test/", resolver=resolver)
-result.ok              # True
-result.resolved_addresses  # ('93.184.216.34',)
+async def main():
+    result = await validate_public_http_url("https://example.test/", resolver=resolver)
+    print(result.ok)                 # True
+    print(result.resolved_addresses)  # ('93.184.216.34',)
+
+asyncio.run(main())
 ```
 
 **The network probe is injected; the admission logic is pure and testable
@@ -149,8 +165,17 @@ The caller cannot choose which one a connection will use, and accepting the
 public half is exactly how DNS rebinding succeeds.
 
 ```python
-result = await validate_public_http_url("http://example.test/", resolver=mixed)
-result.error_code   # 'blocked_private_url'
+import asyncio
+from browser_contract.url_safety import validate_public_http_url
+
+async def mixed(hostname: str, port: int):
+    return ["93.184.216.34", "127.0.0.1"]
+
+async def main():
+    result = await validate_public_http_url("http://example.test/", resolver=mixed)
+    print(result.error_code)   # 'blocked_private_url'
+
+asyncio.run(main())
 ```
 
 IPv4-mapped IPv6 addresses are unwrapped first: `::ffff:127.0.0.1` is loopback

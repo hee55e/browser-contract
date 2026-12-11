@@ -27,6 +27,6 @@ try:  # pragma: no cover - depends on how the package was obtained
 
     __version__ = _dist_version("browser-contract")
 except Exception:  # PackageNotFoundError, or a source tree that was never installed
-    __version__ = "1.0.4"
+    __version__ = "1.0.5"
 
 __all__ = ["__version__"]

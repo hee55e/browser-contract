@@ -30,6 +30,46 @@ pip install git+https://github.com/hee55e/browser-contract
 Published on PyPI as [`browser-contract`](https://pypi.org/project/browser-contract/).
 Both install paths resolve to the same code.
 
+## Try it in five seconds
+
+`validate_public_http_url` is `async` because it resolves the host before deciding.
+Paste this and watch it refuse five requests that look fine:
+
+```python
+import asyncio
+from browser_contract.url_safety import validate_public_http_url
+
+URLS = [
+    "https://example.com/ok",
+    "file:///etc/passwd",
+    "http://user:pass@example.com/",
+    "http://169.254.169.254/latest/meta-data/",
+    "http://localhost:3001/",
+]
+
+async def main():
+    for url in URLS:
+        r = await validate_public_http_url(url)
+        print(f"{str(r.ok):5} {r.error_code or '-':<26} {url}")
+
+asyncio.run(main())
+```
+
+Actual output on Python 3.12:
+
+```text
+True  -                          https://example.com/ok
+False blocked_url_scheme         file:///etc/passwd
+False blocked_url_credentials    http://user:pass@example.com/
+False blocked_private_url        http://169.254.169.254/latest/meta-data/
+False blocked_private_url        http://localhost:3001/
+```
+
+A refusal is not a boolean. `error_code` names which rule fired, and `detail`
+carries the evidence — for the metadata endpoint it reports the blocked address,
+for `localhost` it reports the host. A caller can log that, and a reviewer can
+check it.
+
 To verify the claims yourself, clone and run the suite:
 
 ```bash
@@ -37,7 +77,7 @@ git clone https://github.com/hee55e/browser-contract
 cd browser-contract
 pip install -e ".[test]"
 python -m pytest tests -q
-# 277 passed, 16 skipped
+# 337 passed, 16 skipped
 ```
 
 Requires Python 3.10+. CI runs the suite on Python 3.10, 3.11 and 3.12.

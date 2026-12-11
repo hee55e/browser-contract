@@ -42,6 +42,22 @@ skip rather than fail because this package does not ship one. Set
 
 ---
 
+## Where this comes from
+
+This library is the contract layer of a larger system that runs AI agents against
+a real browser, and it is the part that can be published on its own. The system
+behind it is documented with measured numbers, a demo video captured from the
+running instance, and its known limits stated plainly:
+
+**[github.com/hee55e/kait-proof](https://github.com/hee55e/kait-proof)**
+
+The case study there is deliberately unflattering in places — it lists what is
+not built, what is not verified, and what has zero external users. If you are
+evaluating whether to depend on this code, that document is the honest starting
+point, not this README.
+
+---
+
 ## What it guarantees
 
 Six properties, each enforced by tests:

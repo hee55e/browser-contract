@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import UTC, datetime
+from datetime import datetime
 from typing import Any
+
+from browser_contract._compat import UTC
 
 from .enums import (
     BrowserRuntimeMode,

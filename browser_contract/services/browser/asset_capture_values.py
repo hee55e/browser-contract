@@ -12,11 +12,12 @@ import binascii
 import mimetypes
 import re
 from collections.abc import Mapping
-from datetime import UTC, datetime
+from datetime import datetime
 from pathlib import Path
 from typing import TypeAlias
 from urllib.parse import unquote_to_bytes
 
+from browser_contract._compat import UTC
 from browser_contract.contracts.browser import resolve_browser_download_timeout_ms
 
 

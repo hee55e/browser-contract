@@ -31,7 +31,7 @@ git clone https://github.com/hee55e/browser-contract
 cd browser-contract
 pip install -e ".[test]"
 python -m pytest tests -q
-# 265 passed, 16 skipped
+# 277 passed, 16 skipped
 ```
 
 Requires Python 3.10+. CI runs the suite on Python 3.10, 3.11 and 3.12.

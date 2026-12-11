@@ -8,8 +8,10 @@ and public tool payloads consume only the compact summary.
 from __future__ import annotations
 
 from collections.abc import Mapping
-from datetime import UTC, datetime
+from datetime import datetime
 from typing import Any
+
+from browser_contract._compat import UTC
 
 OBSERVED_STATE_TABLE_KEY = "observed_state"
 

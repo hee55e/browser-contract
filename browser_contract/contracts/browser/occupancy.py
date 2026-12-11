@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import UTC, datetime, timedelta
+from datetime import datetime, timedelta
 from typing import Any, Literal
+
+from browser_contract._compat import UTC
 
 BrowserActorKind = Literal["ai", "human", "system", "unknown"]
 BrowserOccupancyState = Literal["available", "occupied", "stale", "unknown"]

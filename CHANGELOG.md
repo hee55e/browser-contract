@@ -4,6 +4,30 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.2] - 2026-12-11
+
+### Fixed
+
+- **The package did not import on Python 3.10, which it declares support for.**
+  Six modules imported `UTC` from `datetime`, but that name was added in 3.11,
+  so on 3.10 the package raised `ImportError: cannot import name 'UTC'` before
+  any test could run. `timezone.utc` is the same object and has existed since
+  3.2; it now lives once in `browser_contract/_compat.py` and the six modules
+  import from there. Behaviour is identical on 3.11 and 3.12.
+
+  This was invisible to the entire 3.12 development environment — the name
+  exists on the interpreter running the tests. CI caught it only because the
+  matrix includes 3.10.
+
+### Added
+
+- **`tests/test_python_floor.py`**: a static guard that reads the package source
+  and fails on any name added after 3.10 (`datetime.UTC`, `typing.Self`,
+  `tomllib`, `itertools.batched`, and a short explicit list), so the declared
+  floor is enforced on every interpreter rather than only on the 3.10 CI leg.
+  It carries a negative control: the scanner is asserted to reject the exact
+  import that shipped broken, and to accept the compat form.
+
 ## [1.0.1] - 2026-12-11
 
 ### Fixed

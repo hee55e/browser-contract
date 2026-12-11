@@ -18,11 +18,17 @@ This library owns those decisions. It has no browser driver, no transport, and n
 dependencies — standard library only.
 
 ```bash
+pip install browser-contract
+```
+
+From the repository instead, if you prefer to track `main`:
+
+```bash
 pip install git+https://github.com/hee55e/browser-contract
 ```
 
-> Not on PyPI yet, so `pip install browser-contract` does not resolve. The git
-> URL above is the install path that works today.
+Published on PyPI as [`browser-contract`](https://pypi.org/project/browser-contract/).
+Both install paths resolve to the same code.
 
 To verify the claims yourself, clone and run the suite:
 

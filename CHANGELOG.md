@@ -4,6 +4,25 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.4] - 2026-12-11
+
+### Fixed
+
+- README install section contradicted itself: it announced the PyPI release
+  while still presenting the `git+https` URL as "the install path that works
+  today", with no `pip install browser-contract` command anywhere. Both paths
+  are now shown, PyPI first.
+
+## [1.0.3] - 2026-12-11
+
+### Changed
+
+- Published to PyPI as `browser-contract`. `pip install browser-contract` now
+  resolves; the `git+https` form still works and installs identical code.
+- README no longer claims the package is absent from PyPI.
+- `__version__` fallback literal realigned with packaging metadata (it still
+  said 1.0.1 while `pyproject.toml` said 1.0.2).
+
 ## [1.0.2] - 2026-12-11
 
 ### Fixed

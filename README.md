@@ -77,8 +77,14 @@ git clone https://github.com/hee55e/browser-contract
 cd browser-contract
 pip install -e ".[test]"
 python -m pytest tests -q
-# 337 passed, 16 skipped
 ```
+
+The suite is green on 3.10, 3.11 and 3.12. A count is not printed here on purpose:
+the number depends on the machine. Tests that need a real browser skip
+without `PLAYWRIGHT_MODULE`, and the README examples are collected as tests, so
+editing this file changes the total. A pinned number would be wrong on your
+machine the moment you ran it, and this file would be claiming something it
+cannot know.
 
 Requires Python 3.10+. CI runs the suite on Python 3.10, 3.11 and 3.12.
 
